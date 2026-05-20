@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "A potential customer captured from social media.",
+      "type": "object",
+      "properties": {
+        "phoneNumber": { "type": "string", "description": "WhatsApp number with country code" },
+        "name": { "type": "string", "description": "Name of the lead" },
+        "source": { "type": "string", "description": "Platform where the lead was found (e.g., Facebook, Instagram)" },
+        "status": { "type": "string", "enum": ["new", "contacted", "following_up", "closed", "lost"] },
+        "lastContactAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "ownerId": { "type": "string", "description": "UID of the user managing this lead" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phoneNumber", "status", "ownerId", "createdAt"]
+    },
+    "Interaction": {
+      "title": "Interaction",
+      "description": "A message interaction with a lead.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["outbound", "inbound", "note"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "authorId": { "type": "string" }
+      },
+      "required": ["type", "content", "timestamp"]
+    },
+    "Config": {
+      "title": "App Config",
+      "description": "User specific configurations for the AI assistant.",
+      "type": "object",
+      "properties": {
+        "businessContext": { "type": "string", "description": "Details about the product/service" },
+        "toneOfVoice": { "type": "string", "description": "How the AI should communicate" },
+        "faq": { "type": "string", "description": "Common questions and answers" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["ownerId"]
+    }
+  },
+  "firestore": {
+    "leads": {
+      "schema": "Lead",
+      "description": "Collection of leads."
+    },
+    "leads/{leadId}/interactions": {
+      "schema": "Interaction",
+      "description": "History of interactions for a specific lead."
+    },
+    "configs": {
+      "schema": "Config",
+      "description": "User specific configurations."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "EasyZapFlow",
+  "description": "Smart CRM to manage leads and automate sales via WhatsApp with AI-powered follow-ups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
